@@ -1,16 +1,19 @@
 # MTS
 
-MTS is a native macOS prototype for reading Minecraft profiler pie charts from the screen.
+MTS is a native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
 
 It can:
 
 - show up as a regular macOS app,
-- read the full screen or selected number zones,
-- use `Zone Mode` to read a bottom legend area with colored rows and percentages,
-- use `Individual Mode` to read up to three separately boxed item rows,
-- color slices from the observed text colors,
-- project the result in a separate movable piechart window,
-- keep the projector window always on top when desired.
+- let you place a transparent alignment window over the in-game pie,
+- tune `Template Height`, `Crop Size`, and `Circle Fit`,
+- project the corrected pie in a separate overlay window,
+- keep the projector always on top,
+- hide or show the projector titlebar,
+- ignore mouse input when the titlebar is off,
+- auto-detect whether a piechart is visible,
+- optionally use a keybind to toggle the projector,
+- remember its settings across quit and relaunch.
 
 ## Run
 
@@ -22,18 +25,27 @@ macOS may ask for Screen Recording permission when using Start.
 
 You can also double-click `run-mts.command` in Finder.
 
-For live projection:
+## How It Works
 
-1. Click `Start`.
-2. Pick `Zone Mode` or `Individual Mode`.
-3. In `Zone Mode`, add one or more watched zones where the colored rows and percentages appear.
-4. In `Individual Mode`, add up to three boxes over the first three item rows.
-5. Move or resize the projected piechart window wherever you want it.
-6. Use the `Always On Top` toggle if you want the projector window to float above other windows.
+1. Click `Select Pie`.
+2. Move and resize the transparent alignment window so its ellipse matches the flattened in-game pie.
+3. Adjust:
+   - `Template Height` to match the pie's vertical squash,
+   - `Crop Size` to tighten or loosen the capture around the pie,
+   - `Circle Fit` to fine-tune the final unsquash.
+4. Choose a projector trigger mode:
+   - `Auto piechart detection`: only shows the projector when the app thinks a piechart is visible.
+   - `Keybind toggle`: lets you assign a key that toggles the projector on and off while live capture is running.
+5. Click `Start`.
 
-Press `Esc` while selecting a zone to cancel selection.
+If no piechart is detected, the projector hides itself.
 
-The projected piechart window is masked out of each capture pass so the app keeps reading Minecraft instead of rereading its own output. If nothing is read, the projector shows an empty pie on a black background.
+## Notes
+
+- macOS may ask for Screen Recording permission.
+- The projector window is masked out of the capture pass so the app does not reread its own output.
+- When the titlebar is off, the projector becomes a non-interactive overlay.
+- Settings like the selected pie area, fit controls, trigger mode, and keybind are saved automatically.
 
 To build a normal Mac app bundle:
 
