@@ -1,6 +1,6 @@
-# MTS
+# Better Piechart
 
-MTS is a native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
+Better Piechart is a native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
 
 It can:
 
@@ -18,12 +18,12 @@ It can:
 ## Run
 
 ```sh
-swift run MTS
+swift run BetterPiechart
 ```
 
 macOS may ask for Screen Recording permission when using Start.
 
-You can also double-click `run-mts.command` in Finder.
+You can also double-click `run-better-piechart.command` in Finder.
 
 ## How It Works
 
@@ -51,7 +51,7 @@ To build a normal Mac app bundle:
 
 ```sh
 ./scripts/build-app.sh
-open dist/MTS.app
+open "dist/Better Piechart.app"
 ```
 
 You can run the launcher manifest directly:

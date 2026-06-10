@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-APP_DIR="$ROOT_DIR/dist/MTS.app"
+APP_DIR="$ROOT_DIR/dist/Better Piechart.app"
 CONTENTS_DIR="$APP_DIR/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 
@@ -12,8 +12,8 @@ swift build -c release
 rm -rf "$APP_DIR"
 mkdir -p "$MACOS_DIR"
 
-cp "$ROOT_DIR/.build/release/MTS" "$MACOS_DIR/MTS"
-chmod +x "$MACOS_DIR/MTS"
+cp "$ROOT_DIR/.build/release/BetterPiechart" "$MACOS_DIR/BetterPiechart"
+chmod +x "$MACOS_DIR/BetterPiechart"
 
 cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -21,13 +21,13 @@ cat > "$CONTENTS_DIR/Info.plist" <<'PLIST'
 <plist version="1.0">
 <dict>
   <key>CFBundleExecutable</key>
-  <string>MTS</string>
+  <string>BetterPiechart</string>
   <key>CFBundleIdentifier</key>
-  <string>local.mts.toolscreen</string>
+  <string>local.betterpiechart.app</string>
   <key>CFBundleName</key>
-  <string>MTS</string>
+  <string>Better Piechart</string>
   <key>CFBundleDisplayName</key>
-  <string>MTS</string>
+  <string>Better Piechart</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleVersion</key>

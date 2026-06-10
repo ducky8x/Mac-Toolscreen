@@ -760,7 +760,7 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
 
-            Toggle("Projected Piechart Always On Top", isOn: Binding(
+            Toggle("Better Piechart Projector Always On Top", isOn: Binding(
                 get: { state.projectorAlwaysOnTop },
                 set: { state.setProjectorAlwaysOnTop($0) }
             ))
@@ -1126,7 +1126,7 @@ final class ProjectorWindowController: NSObject, NSWindowDelegate {
         window.contentView = NSHostingView(rootView: ProjectorHostView(model: model))
 
         if showTitlebar {
-            window.title = "Projected Piechart"
+            window.title = "Better Piechart Projector"
             window.hasShadow = true
             window.ignoresMouseEvents = false
             window.isMovableByWindowBackground = false
@@ -1258,13 +1258,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-MTSApp.main()
+BetterPiechartApp.main()
 
-struct MTSApp: App {
+struct BetterPiechartApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        WindowGroup("Minecraft Toolscreen") {
+        WindowGroup("Better Piechart") {
             ContentView()
         }
         .windowStyle(.titleBar)

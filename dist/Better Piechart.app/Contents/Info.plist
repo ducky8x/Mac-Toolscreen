@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleExecutable</key>
-  <string>MTS</string>
+  <string>BetterPiechart</string>
   <key>CFBundleIdentifier</key>
-  <string>local.mts.toolscreen</string>
+  <string>local.betterpiechart.app</string>
   <key>CFBundleName</key>
-  <string>MTS</string>
+  <string>Better Piechart</string>
   <key>CFBundleDisplayName</key>
-  <string>MTS</string>
+  <string>Better Piechart</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleVersion</key>

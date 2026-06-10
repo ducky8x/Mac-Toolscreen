@@ -3,17 +3,17 @@
 import PackageDescription
 
 let package = Package(
-    name: "MTS",
+    name: "BetterPiechart",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .executable(name: "MTS", targets: ["MTS"])
+        .executable(name: "BetterPiechart", targets: ["BetterPiechart"])
     ],
     targets: [
         .executableTarget(
-            name: "MTS",
-            path: "Sources/MTS"
+            name: "BetterPiechart",
+            path: "Sources/BetterPiechart"
         )
     ]
 )
@@ -24,14 +24,14 @@ let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
 let process = Process()
 process.currentDirectoryURL = URL(fileURLWithPath: root)
 process.executableURL = URL(fileURLWithPath: "/usr/bin/swift")
-process.arguments = ["run", "MTS"] + Array(CommandLine.arguments.dropFirst())
+process.arguments = ["run", "BetterPiechart"] + Array(CommandLine.arguments.dropFirst())
 
 do {
     try process.run()
     process.waitUntilExit()
     exit(process.terminationStatus)
 } catch {
-    fputs("Could not launch MTS: \(error.localizedDescription)\n", stderr)
+    fputs("Could not launch Better Piechart: \(error.localizedDescription)\n", stderr)
     exit(1)
 }
 #endif

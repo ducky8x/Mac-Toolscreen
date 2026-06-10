@@ -1,3 +1,3 @@
 #!/bin/zsh
 cd "$(dirname "$0")"
-swift run MTS
+swift run BetterPiechart
