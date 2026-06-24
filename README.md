@@ -1,19 +1,22 @@
 # Better Piechart
 
-Better Piechart is a native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
+A native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
 
-It can:
+> **This project is archived and no longer maintained.**
 
-- show up as a regular macOS app,
-- let you place a transparent alignment window over the in-game pie,
-- tune `Template Height`, `Crop Size`, and `Circle Fit`,
-- project the corrected pie in a separate overlay window,
-- keep the projector always on top,
-- hide or show the projector titlebar,
-- ignore mouse input when the titlebar is off,
-- auto-detect whether a piechart is visible,
-- optionally use a keybind to toggle the projector,
-- remember its settings across quit and relaunch.
+## Features
+
+- Places a transparent alignment window over the in-game pie
+- Tune **Template Height**, **Crop Size**, and **Circle Fit**
+- Projects the corrected pie in a separate always-on-top overlay window
+- Toggle the projector titlebar on/off — hides it entirely and ignores mouse input when off
+- Auto-detects whether a pie chart is visible
+- Optional keybind to toggle the projector
+- Settings persist across quit and relaunch
+
+## Requirements
+
+- macOS 14 or later
 
 ## Run
 
@@ -21,41 +24,34 @@ It can:
 swift run BetterPiechart
 ```
 
-macOS may ask for Screen Recording permission when using Start.
-
 You can also double-click `run-better-piechart.command` in Finder.
 
-## How It Works
+> **First launch:** macOS may ask for Screen Recording permission when clicking **Start**.
 
-1. Click `Select Pie`.
-2. Move and resize the transparent alignment window so its ellipse matches the flattened in-game pie.
+## Usage
+
+1. Click **Select Pie**.
+2. Move and resize the alignment window so its ellipse matches the in-game pie.
 3. Adjust:
-   - `Template Height` to match the pie's vertical squash,
-   - `Crop Size` to tighten or loosen the capture around the pie,
-   - `Circle Fit` to fine-tune the final unsquash.
+   - **Template Height** — matches the pie's vertical squash
+   - **Crop Size** — tightens or loosens the capture area
+   - **Circle Fit** — fine-tunes the final unsquash
 4. Choose a projector trigger mode:
-   - `Auto piechart detection`: only shows the projector when the app thinks a piechart is visible.
-   - `Keybind toggle`: lets you assign a key that toggles the projector on and off while live capture is running.
-5. Click `Start`.
+   - **Auto piechart detection** — shows the projector only when a pie chart is visible
+   - **Keybind toggle** — assign a key to toggle the projector while capture is running
+5. Click **Start**.
 
-If no piechart is detected, the projector hides itself.
+If no pie chart is detected, the projector hides itself automatically.
 
-## Notes
-
-- macOS may ask for Screen Recording permission.
-- The projector window is masked out of the capture pass so the app does not reread its own output.
-- When the titlebar is off, the projector becomes a non-interactive overlay.
-- Settings like the selected pie area, fit controls, trigger mode, and keybind are saved automatically.
-
-To build a normal Mac app bundle:
+## Build as a Mac app
 
 ```sh
 ./scripts/build-app.sh
 open "dist/Better Piechart.app"
 ```
 
-You can run the launcher manifest directly:
+## License
 
-```
-swift Package.swift
-```
+Copyright © 2026 ducky8x.
+
+This project is licensed under the GNU GPL v3.0. You're free to use, modify, and distribute this code, but any project that uses it must also be open source and released under the same license. See the [LICENSE](./LICENSE) file for details.
