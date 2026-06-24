@@ -2,7 +2,8 @@
 
 A native macOS app for capturing a Minecraft profiler pie chart from the screen, aligning it to an ellipse template, and projecting a corrected circular version as an overlay.
 
-> **This project is archived and no longer maintained.**
+> **This project is archived and no longer maintained. For more updates, check this repository:**
+> **(https://github.com/ducky8x/Mac-Speedrunning-Tools**
 
 ## Features
 
